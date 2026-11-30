@@ -1,6 +1,25 @@
 # LudCommerce
 ### Arquitetura, infraestrutura e operação de uma plataforma de e-commerce
 
+<p align="center">
+  <img src="https://img.shields.io/badge/FATEC-Mau%C3%A1-blue?style=for-the-badge" alt="FATEC Mauá" />
+  <img src="https://img.shields.io/badge/Disciplina-Sistemas_Operacionais-informational?style=for-the-badge" alt="Sistemas Operacionais" />
+  <img src="https://img.shields.io/badge/Projeto-Acad%C3%AAmico-purple?style=for-the-badge" alt="Projeto acadêmico" />
+  <img src="https://img.shields.io/badge/Status-Arquitetura_conceitual-success?style=for-the-badge" alt="Arquitetura conceitual" />
+</p>
+
+<p align="center">
+  <strong>Planejamento • Arquitetura • Linux • Processos • Memória • Redes • Observabilidade</strong>
+</p>
+
+Projeto acadêmico desenvolvido em equipe na disciplina **ISO001 — Sistemas Operacionais**, da **FATEC Mauá**.
+
+A LudCommerce é um cenário fictício de uma loja de hardware e periféricos com estoque e vendas online. O projeto utiliza esse contexto para modelar uma arquitetura computacional e investigar como os recursos e mecanismos de um sistema operacional sustentam uma operação de comércio eletrônico.
+
+> **Escopo:** este repositório documenta uma arquitetura conceitual e experimentos técnicos em ambiente Linux. Não representa uma aplicação de e-commerce implementada ou uma infraestrutura de produção.
+
+---
+
 Projeto acadêmico desenvolvido em equipe na disciplina **ISO001 — Sistemas Operacionais**, da **FATEC Mauá**.
 
 A LudCommerce é um cenário fictício de uma loja de hardware e periféricos com estoque e vendas online. O projeto utiliza esse contexto para modelar uma arquitetura computacional e investigar como os recursos e mecanismos de um sistema operacional sustentam uma operação de comércio eletrônico.
@@ -33,7 +52,25 @@ A arquitetura conceitual organiza a solução em componentes:
 - **Serviços externos:** pagamento, fornecedores e entrega;
 - **Logs e monitoramento:** acompanhamento e diagnóstico operacional.
 
-Os diagramas de contexto, containers e deployment estão disponíveis em [diagrams/](diagrams/).
+Os diagramas abaixo apresentam diferentes níveis da arquitetura. Os arquivos editáveis em Mermaid (`.mmd`) e as imagens exportadas (`.png`) estão disponíveis em [diagrams/](diagrams/).
+
+### Diagrama de contexto
+
+<p align="center">
+  <img src="diagrams/contexto.png" alt="Diagrama de contexto da LudCommerce" width="85%" />
+</p>
+
+### Diagrama de containers
+
+<p align="center">
+  <img src="diagrams/containers.png" alt="Diagrama de containers da LudCommerce" width="85%" />
+</p>
+
+### Diagrama de deployment
+
+<p align="center">
+  <img src="diagrams/deployment.png" alt="Diagrama de deployment da LudCommerce" width="85%" />
+</p>
 
 ## Atuação no projeto
 
