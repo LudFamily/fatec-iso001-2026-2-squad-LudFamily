@@ -35,6 +35,22 @@ A arquitetura conceitual organiza a solução em componentes:
 
 Os diagramas de contexto, containers e deployment estão disponíveis em [diagrams/](diagrams/).
 
+## Atuação no projeto
+
+**Papel:** Project Manager (PM), com atuação também na organização e produção dos artefatos técnicos.
+
+Principais contribuições registradas no desenvolvimento:
+
+- Organização do trabalho por Sprints, backlog, tarefas e critérios de aceite;
+- Estruturação do cenário de negócio e levantamento dos requisitos;
+- Definição e documentação da arquitetura conceitual, componentes e fluxos;
+- Mapeamento de processos, serviços, dependências e riscos operacionais;
+- Registro de decisões técnicas e consolidação da documentação;
+- Execução e documentação de experimentos em Linux sobre processos, CPU, memória, armazenamento, permissões, backup, rede e integrações;
+- Desenvolvimento da simulação didática de deadlocks em Python, incluindo grafo de alocação e espera e algoritmo do banqueiro.
+
+O projeto foi desenvolvido em equipe. Esta seção destaca as atividades de coordenação e contribuições técnicas individuais registradas no repositório, sem atribuir a uma única pessoa todas as entregas coletivas.
+
 ## Competências e conceitos explorados
 
 | Área | Atividades e conceitos |
