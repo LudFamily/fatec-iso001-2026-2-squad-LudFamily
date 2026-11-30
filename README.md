@@ -115,7 +115,7 @@ A simulação de detecção considera recursos com instância única. Os cenári
 
 ## Portfólio e contribuições
 
-O registro da atuação individual, das atividades realizadas nas Sprints 1 a 6 e das competências demonstradas está em [portfolio/CONTRIBUICOES.md](portfolio/CONTRIBUICOES.md).
+A página de apresentação do trabalho está em [portfolio/README.md](portfolio/README.md). O registro detalhado da atuação individual, das atividades realizadas nas Sprints 1 a 6 e das competências demonstradas está em [portfolio/CONTRIBUICOES.md](portfolio/CONTRIBUICOES.md).
 
 ## Documentação técnica
 
