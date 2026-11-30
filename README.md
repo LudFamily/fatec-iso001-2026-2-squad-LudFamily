@@ -2,13 +2,6 @@
 ### Arquitetura, infraestrutura e operação de uma plataforma de e-commerce
 
 <p align="center">
-  <img src="https://img.shields.io/badge/FATEC-Mau%C3%A1-blue?style=for-the-badge" alt="FATEC Mauá" />
-  <img src="https://img.shields.io/badge/Disciplina-Sistemas_Operacionais-informational?style=for-the-badge" alt="Sistemas Operacionais" />
-  <img src="https://img.shields.io/badge/Projeto-Acad%C3%AAmico-purple?style=for-the-badge" alt="Projeto acadêmico" />
-  <img src="https://img.shields.io/badge/Status-Arquitetura_conceitual-success?style=for-the-badge" alt="Arquitetura conceitual" />
-</p>
-
-<p align="center">
   <strong>Planejamento • Arquitetura • Linux • Processos • Memória • Redes • Observabilidade</strong>
 </p>
 
