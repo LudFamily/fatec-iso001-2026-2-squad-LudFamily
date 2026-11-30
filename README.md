@@ -1,202 +1,111 @@
 # LudCommerce
+### Arquitetura, infraestrutura e operação de uma plataforma de e-commerce
 
-Projeto acadêmico desenvolvido para a disciplina **ISO001 – Sistemas Operacionais**, da FATEC Mauá.
+Projeto acadêmico desenvolvido em equipe na disciplina **ISO001 — Sistemas Operacionais**, da **FATEC Mauá**.
 
-A LudCommerce representa uma **loja de hardware e periféricos com estoque e vendas online**, utilizada como cenário para relacionar problemas reais de operação empresarial com conceitos de Sistemas Operacionais.
+A LudCommerce é um cenário fictício de uma loja de hardware e periféricos com estoque e vendas online. O projeto utiliza esse contexto para modelar uma arquitetura computacional e investigar como os recursos e mecanismos de um sistema operacional sustentam uma operação de comércio eletrônico.
+
+> **Escopo:** este repositório documenta uma arquitetura conceitual e experimentos técnicos em ambiente Linux. Não representa uma aplicação de e-commerce implementada ou uma infraestrutura de produção.
 
 ---
-## Tecnologias utilizadas:
+
+## Visão geral
+
+A proposta é estudar como uma plataforma de comércio eletrônico pode manter suas operações consistentes, disponíveis e observáveis diante de concorrência, aumento de demanda, falhas e dependências externas.
+
+O cenário contempla:
+
+- Catálogo de produtos e consulta de estoque;
+- Criação e processamento de pedidos;
+- Pagamentos por Pix, cartão e boleto;
+- Aquisição sob demanda junto a fornecedores;
+- Integração com transportadoras e Correios;
+- Registro de eventos, monitoramento, backup e recuperação.
+
+## Arquitetura proposta
+
+A arquitetura conceitual organiza a solução em componentes:
+
+- **Proxy / Servidor Web:** ponto de entrada das requisições;
+- **Aplicação Web / API:** processamento das operações de negócio;
+- **Banco de Dados:** persistência das informações estruturadas;
+- **Armazenamento de Arquivos:** arquivos utilizados pela plataforma;
+- **Serviços externos:** pagamento, fornecedores e entrega;
+- **Logs e monitoramento:** acompanhamento e diagnóstico operacional.
+
+Os diagramas de contexto, containers e deployment estão disponíveis em [diagrams/](diagrams/).
+
+## Competências e conceitos explorados
+
+| Área | Atividades e conceitos |
+|---|---|
+| Linux | Diagnóstico do ambiente, comandos e administração básica |
+| Processos e CPU | Estados de processos, concorrência, escalonamento, prioridade e uso de CPU |
+| Memória | Consumo por processo, memória disponível e pressão de memória |
+| Filesystem | Sistemas de arquivos, diretórios, armazenamento e permissões |
+| Continuidade | Logs, backup e recuperação de arquivos |
+| Redes e E/S | Interfaces, rotas, DNS, conectividade e testes HTTP |
+| Observabilidade | Inspeção de processos, métricas e registros operacionais |
+| Python | Simulação didática de deadlocks e algoritmo do banqueiro |
+| Git e GitHub | Versionamento, organização de documentação e evidências |
+
+## Experimentos e evidências
+
+Os experimentos foram realizados em ambientes Linux de desenvolvimento, como GitHub Codespaces/WSL, e seus resultados estão organizados em evidencias/.
+
+Destaques:
+
+- [Sprint 3 — Processos e observabilidade](evidencias/sprint-03/)
+- [Sprint 4 — Memória e desempenho](evidencias/sprint-04/)
+- [Sprint 5 — Filesystem, permissões, logs e recuperação](evidencias/sprint-05/)
+- [Sprint 6 — E/S, rede e integrações](evidencias/sprint-06/)
+- [Seminário — Deadlocks](evidencias/seminario-deadlock/)
+
+### Simulação de deadlock
+
+O notebook [deadlock_ludcommerce.ipynb](evidencias/seminario-deadlock/deadlock_ludcommerce.ipynb) apresenta um cenário didático de disputa por recursos, um grafo de alocação e espera e uma implementação simplificada do algoritmo do banqueiro para avaliar solicitações e estados seguros.
+
+A simulação de detecção considera recursos com instância única. Os cenários são exemplos educacionais, não testes de uma aplicação em produção.
+
+## Documentação técnica
+
+| Documento | Conteúdo |
+|---|---|
+| [Cenário de negócio](docs/01-cenario-negocio.md) | Contexto, atores, operações e riscos do negócio |
+| [Requisitos](docs/02-requisitos.md) | Requisitos funcionais e não funcionais |
+| [Arquitetura técnica](docs/03-arquitetura.md) | Componentes, fluxos, processos e relação com Sistemas Operacionais |
+| [Decisões técnicas](docs/04-decisoes-tecnicas.md) | Decisões, justificativas e trade-offs |
+| [Processos e serviços](docs/04-processos.md) | Inventário, ciclo de vida, dependências e controles |
+| [E/S, rede e integrações](docs/06-io-rede-integracoes.md) | Diagnósticos, testes e pontos de atenção |
+
+O planejamento e o histórico das atividades estão em [backlog/](backlog/).
+
+## Tecnologias e ferramentas
 
 - Linux
-- Git e Github
+- Python
+- Google Colab
+- NumPy
+- NetworkX
+- Matplotlib
+- Git e GitHub
 - Mermaid
-- Node.js
-- npm
+- Node.js e npm
 
-## 1. Sobre o projeto
+## Como explorar o repositório
 
-A LudCommerce é uma empresa de médio porte que comercializa produtos de hardware e periféricos para clientes consumidores e empresas.
+1. Comece pelo [cenário de negócio](docs/01-cenario-negocio.md).
+2. Consulte os [requisitos](docs/02-requisitos.md) e a [arquitetura](docs/03-arquitetura.md).
+3. Explore os [diagramas](diagrams/) para visualizar os componentes e suas relações.
+4. Consulte as pastas de [evidências](evidencias/) para ver os experimentos e resultados.
+5. Abra o notebook de [simulação de deadlocks](evidencias/seminario-deadlock/deadlock_ludcommerce.ipynb) no GitHub ou no Google Colab.
 
-O projeto tem como objetivo analisar como uma arquitetura computacional pode sustentar as operações da loja, considerando aspectos como:
+## Contexto acadêmico
 
-- processos e serviços;
-- armazenamento de dados;
-- arquivos e sistemas de arquivos;
-- permissões e segurança;
-- logs e observabilidade;
-- backup e recuperação;
-- desempenho;
-- memória e limites de recursos;
-- entrada e saída (I/O);
-- rede e integrações;
-- virtualização e containers.
+Projeto desenvolvido na FATEC Mauá para a disciplina ISO001 — Sistemas Operacionais, com organização por Sprints e documentação versionada em equipe.
 
-O foco do projeto não é desenvolver uma aplicação de e-commerce completa, mas **modelar e documentar uma arquitetura capaz de suportar o cenário de negócio e seus riscos operacionais**.
+As evidências registram atividades realizadas em ambientes de desenvolvimento. Valores e resultados observados representam esses ambientes no momento dos testes e não devem ser interpretados como métricas de produção.
 
 ---
 
-## 2. Problema de negócio
-
-A LudCommerce precisa garantir que suas operações de catálogo, estoque, pedidos, vendas e conciliação sejam realizadas de maneira consistente e que a plataforma permaneça disponível mesmo durante períodos de alta demanda ou diante de falhas de processos e serviços.
-
-Entre os principais riscos identificados estão:
-
-1. indisponibilidade de fornecedores durante compras sob demanda;
-2. venda simultânea da última unidade disponível;
-3. sobrecarga de CPU, memória ou I/O durante períodos de alta demanda;
-4. falhas de aplicação, banco de dados, armazenamento ou serviços;
-5. perda ou indisponibilidade de informações necessárias para a operação.
-
----
-
-## 3. Objetivo
-
-Projetar e documentar uma arquitetura operacional para a LudCommerce, relacionando as necessidades do negócio aos recursos e mecanismos oferecidos pelos Sistemas Operacionais.
-
-O projeto deverá demonstrar como a arquitetura pode:
-
-- manter a consistência das operações;
-- proteger dados e recursos;
-- monitorar processos e serviços;
-- controlar o uso de recursos;
-- registrar eventos e falhas;
-- realizar backup e recuperação;
-- lidar com indisponibilidade e reinicialização;
-- sustentar períodos de maior demanda.
-
----
-
-## 4. Cenário de negócio
-
-A LudCommerce trabalha com dois cenários de disponibilidade de produtos:
-
-- produtos disponíveis em estoque;
-- produtos adquiridos de fornecedores parceiros conforme a necessidade do pedido.
-
-Os pedidos podem ser pagos por:
-
-- Pix;
-- cartão;
-- boleto.
-
-As entregas são realizadas por serviços de transporte, incluindo Correios e transportadoras parceiras.
-
-### Principais atores
-
-- **Cliente:** consulta produtos, realiza pedidos e acompanha suas compras.
-- **Administrador:** gerencia catálogo, estoque e informações da operação.
-- **Equipe operacional:** acompanha pedidos, estoque, pagamentos e ocorrências.
-- **Fornecedor:** fornece produtos quando necessário para atendimento dos pedidos.
-- **Serviço de pagamento:** processa e confirma pagamentos.
-- **Transportadora/Correios:** realiza a entrega dos pedidos.
-
-O detalhamento do cenário está em:
-
-[docs/01-cenario-negocio.md](docs/01-cenario-negocio.md)
-
----
-
-## 5. Relação com Sistemas Operacionais
-
-O projeto utiliza o cenário da LudCommerce para estudar a relação entre operações de negócio e recursos do Sistema Operacional.
-
-| Necessidade do negócio | Conceito de SO relacionado |
-|---|---|
-| Processamento de pedidos | Processos e serviços |
-| Controle de concorrência | Processos, sincronização e recursos |
-| Catálogo e dados | Arquivos e armazenamento |
-| Proteção das informações | Permissões e controle de acesso |
-| Registro de eventos | Logs |
-| Recuperação após falhas | Backup e recuperação |
-| Alta demanda | CPU, memória e I/O |
-| Armazenamento de arquivos | Sistema de arquivos |
-| Comunicação com serviços externos | Rede e I/O |
-| Isolamento de serviços | Containers/virtualização |
-| Acompanhamento da operação | Observabilidade |
-
-Essas relações serão detalhadas ao longo das próximas etapas do projeto.
-
----
-
-## 6. Backlog
-
-O backlog organiza as atividades de desenvolvimento da arquitetura e da documentação.
-
-### Sprint 2
-
-Principais atividades:
-
-- definição dos requisitos iniciais;
-- identificação dos componentes;
-- definição da arquitetura inicial;
-- mapeamento de processos e serviços;
-- identificação dos riscos operacionais;
-- criação do diagrama de contexto;
-- criação dos diagramas iniciais de containers e deployment;
-- organização das evidências.
-
-[Backlog da Sprint 2](backlog/sprint-02.md)
-
----
-
-## 7. Documentação
-
-| Documento | Descrição |
-|---|---|
-| [Cenário de negócio](docs/01-cenario-negocio.md) | Contexto, problema, atores e operações da LudCommerce |
-| [Requisitos](docs/02-requisitos.md) | Requisitos funcionais e não funcionais |
-| [Arquitetura](docs/03-arquitetura.md) | Arquitetura proposta e relação com Sistemas Operacionais |
-| [Decisões técnicas](docs/04-decisoes-tecnicas.md) | Decisões, justificativas e trade-offs |
-| [Operação e observabilidade](docs/05-operacao-observabilidade.md) | Operação, monitoramento, proteção e recuperação |
-
-> Os documentos serão preenchidos e versionados conforme o avanço das Sprints.
-
----
-
-## 8. Diagramas
-
-Os diagramas serão mantidos em formato editável e poderão possuir versões exportadas para apresentação.
-
-- [Diagrama de contexto](diagrams/contexto.mmd)
-- [Diagrama de containers](diagrams/containers.mmd)
-- [Diagrama de deployment](diagrams/deployment.mmd)
-
----
-
-## 9. Evidências
-
-A pasta `evidencias/` será utilizada para armazenar registros das atividades práticas relacionadas ao projeto.
-
-Podem fazer parte das evidências:
-
-- comandos executados;
-- informações do ambiente;
-- processos observados;
-- permissões;
-- armazenamento;
-- testes;
-- logs;
-- experimentos;
-- resultados de simulações.
-
----
-
-## 10. Estrutura do repositório
-
-```text
-.
-├── README.md
-├── docs/
-│   ├── 01-cenario-negocio.md
-│   ├── 02-requisitos.md
-│   ├── 03-arquitetura.md
-│   ├── 04-decisoes-tecnicas.md
-│   └── 05-operacao-observabilidade.md
-├── diagrams/
-│   ├── contexto.mmd
-│   ├── containers.mmd
-│   └── deployment.mmd
-├── backlog/
-│   └── sprint-02.md
-├── evidencias/
-└── laboratorio/
+**Repositório:** [LudFamily / LudCommerce](https://github.com/LudFamily/fatec-iso001-2026-2-squad-LudFamily)
