@@ -83,6 +83,10 @@ O notebook [deadlock_ludcommerce.ipynb](evidencias/seminario-deadlock/deadlock_l
 
 A simulação de detecção considera recursos com instância única. Os cenários são exemplos educacionais, não testes de uma aplicação em produção.
 
+## Portfólio e contribuições
+
+O registro da atuação individual, das atividades realizadas nas Sprints 1 a 6 e das competências demonstradas está em [portfolio/CONTRIBUICOES.md](portfolio/CONTRIBUICOES.md).
+
 ## Documentação técnica
 
 | Documento | Conteúdo |
